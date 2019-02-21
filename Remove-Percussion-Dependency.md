@@ -9,6 +9,7 @@ One proposal is for the CDR to continue sending data to GateKeeper as it does to
 ## Cancer Information Summaries
 
 Leave data extract and database update intact, but skip render and save to Percussion.
+Disable publish preview for summaries.
 
 * `SummaryPromoter` (Core\DocumentManager\Promoters\SummaryPromoter.cs)
   * In `PromoteToStaging()`, remove call to `target.DocumentRenderer.Render()`
@@ -18,3 +19,5 @@ Leave data extract and database update intact, but skip render and save to Percu
   * In `PromoteToLive()`, remove using block for `CancerInfoSummaryProcessorStandard`.
   * In `RemoveFromLive()`, remove using block for `CancerInfoSummaryProcessorStandard`.
   * In `PromoteToLiveFast()`, remove using block for `CancerInfoSummaryProcessorStandard`.
+* In `SummaryDocumentPreview` (Core\DocumentManager\PublishPreview\SummaryDocumentPreview.cs)
+  * Replace body of `ProcessPreview()` with `throw new NotImplementedException();`
