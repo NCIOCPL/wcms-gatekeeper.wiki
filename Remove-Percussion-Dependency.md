@@ -9,7 +9,7 @@ One proposal is for the CDR to continue sending data to GateKeeper as it does to
 ## Cancer Information Summaries
 
 Leave data extract and database update intact, but skip render and save to Percussion.
-Disable publish preview for summaries.
+Disable publish preview.
 
 * `SummaryPromoter` (Core\DocumentManager\Promoters\SummaryPromoter.cs)
   * In `PromoteToStaging()`, remove call to `target.DocumentRenderer.Render()`
@@ -21,3 +21,17 @@ Disable publish preview for summaries.
   * In `PromoteToLiveFast()`, remove using block for `CancerInfoSummaryProcessorStandard`.
 * In `SummaryDocumentPreview` (Core\DocumentManager\PublishPreview\SummaryDocumentPreview.cs)
   * Replace body of `ProcessPreview()` with `throw new NotImplementedException();`
+
+## Drug Information Summaries
+
+Leave data extract and database update intact, but skip render and save to Percussion.
+Disable publish preview.
+
+* `DrugInfoSummaryPromoter` (Core\DocumentManager\Promoters\DrugInfoSummaryPromoter.cs)
+  * In `PromoteToStaging()`, remove call to `drugRender.Render()`
+  * In `PromoteToStaging()`, remove using block for `DrugInfoSummaryProcessor`.
+  * In `PromoteToPreview()`, remove using block for `DrugInfoSummaryProcessor`.
+  * In `PromoteToLive()`, remove using block for `DrugInfoSummaryProcessor` for `Export` path.
+  * In `PromoteToLive()`, remove using block for `DrugInfoSummaryProcessor` for `Remove` path.
+  * In `PromoteToLiveFast()`, remove using block for `DrugInfoSummaryProcessor` for `Export` path.
+  * In `PromoteToLiveFast()`, remove using block for `DrugInfoSummaryProcessor` for `Remove` path.
