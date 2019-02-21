@@ -19,7 +19,7 @@ Disable publish preview.
   * In `PromoteToLive()`, remove using block for `CancerInfoSummaryProcessorStandard`.
   * In `RemoveFromLive()`, remove using block for `CancerInfoSummaryProcessorStandard`.
   * In `PromoteToLiveFast()`, remove using block for `CancerInfoSummaryProcessorStandard`.
-* In `SummaryDocumentPreview` (Core\DocumentManager\PublishPreview\SummaryDocumentPreview.cs)
+* `SummaryDocumentPreview` (Core\DocumentManager\PublishPreview\SummaryDocumentPreview.cs)
   * Replace body of `ProcessPreview()` with `throw new NotImplementedException();`
 
 ## Drug Information Summaries
@@ -35,3 +35,5 @@ Disable publish preview.
   * In `PromoteToLive()`, remove using block for `DrugInfoSummaryProcessor` for `Remove` path.
   * In `PromoteToLiveFast()`, remove using block for `DrugInfoSummaryProcessor` for `Export` path.
   * In `PromoteToLiveFast()`, remove using block for `DrugInfoSummaryProcessor` for `Remove` path.
+* `DrugInfoSummaryDocumentPreview` (Core\DocumentManager\PublishPreview\DrugInfoSummaryDocumentPreview.cs)
+  * Replace body of `ProcessPreview()` with `throw new NotImplementedException();`
