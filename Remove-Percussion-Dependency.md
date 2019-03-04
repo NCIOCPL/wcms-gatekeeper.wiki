@@ -40,31 +40,31 @@ Disable publish preview.
 
 ## Media (Image and Audio files)
 
-Leave data extract and database update intact, but skip render and save to both the file system and Percussion.
+~~Leave data extract and database update intact, but skip render and save to both the file system and Percussion.~~
 
-* MediaPromoter (Core\DocumentManager\Promoters\MediaPromoter.cs)
-  * Remove `ApplyMediaProcessor()` method.
-  * In `PromoteToStaging()`:
-    * `Export` path:
-      * Remove call to `MediaRenderer.Render()`.
-      * Remove using block for `MediaProcessor`.
-    * `Remove` path:
-      * Remove using block for `ImageMediaQuery`.
-      * Do **NOT** remove block for `MediaQuery`.
-  * In `PromoteToPreview()`:
-    * `Export` path:
-      * Remove using block for `MediaProcessor`.
-    * `Remove` path:
-      * Remove using block for `ImageMediaQuery`.
-  * In `PromoteToLive()`:
-    * `Export` path:
-      * Remove using block for `MediaProcessor`.
-    * `Remove` path:
-      * Remove using block for `ImageMediaQuery`.
-  * In `PromoteToLiveFast()`:
-    * `Export` path:
-      * Remove using block for `MediaProcessor`.
-    * `Remove` path:
-      * Remove using block for `MediaProcessor`.
-      * Remove using block for `ImageMediaQuery`.
-* Remove `ImageMediaQuery` class.
+* ~~MediaPromoter (Core\DocumentManager\Promoters\MediaPromoter.cs)~~
+  * ~~Remove `ApplyMediaProcessor()` method.~~
+  * ~~In `PromoteToStaging()`:~~
+    * ~~`Export` path:~~
+      * ~~Remove call to `MediaRenderer.Render()`.~~
+      * ~~Remove using block for `MediaProcessor`.~~
+    * ~~`Remove` path:~~
+      * ~~Remove using block for `ImageMediaQuery`.~~
+      * ~~Do **NOT** remove block for `MediaQuery`.~~
+  * ~~In `PromoteToPreview()`:~~
+    * ~~`Export` path:~~
+      * ~~Remove using block for `MediaProcessor`.~~
+    * ~~`Remove` path:~~
+      * ~~Remove using block for `ImageMediaQuery`.~~
+  * ~~In `PromoteToLive()`:~~
+    * ~~`Export` path:~~
+      * ~~Remove using block for `MediaProcessor`.~~
+    * ~~`Remove` path:~~
+      * ~~Remove using block for `ImageMediaQuery`.~~
+  * ~~In `PromoteToLiveFast()`:~~
+    * ~~`Export` path:~~
+      * ~~Remove using block for `MediaProcessor`.~~
+    * ~~`Remove` path:~~
+      * ~~Remove using block for `MediaProcessor`.~~
+      * ~~Remove using block for `ImageMediaQuery`.~~
+* ~~Remove `ImageMediaQuery` class.~~
